@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
 import ClientWrapper from "@/components/ClientWrapper";
 import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
+import "./rift.css";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -76,12 +75,8 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">
-        <ClientWrapper>
-          <Navbar />
-          <main className="flex-1 pt-16">{children}</main>
-          <Footer />
-        </ClientWrapper>
+      <body className="min-h-full">
+        <ClientWrapper>{children}</ClientWrapper>
       </body>
     </html>
   );

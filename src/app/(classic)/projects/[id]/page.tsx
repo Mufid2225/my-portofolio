@@ -7,6 +7,9 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
+// Only this URL space owns `/projects/*` params; the Rift route group has its own.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return projects.map((project) => ({
     id: project.id,

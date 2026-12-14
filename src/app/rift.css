@@ -1,0 +1,495 @@
+/*
+ * Rift theme — a second, self-contained design system that lives beside the
+ * classic Cyber-Terminal theme.
+ *
+ * Deliberately NOT a Tailwind entry: importing "tailwindcss" here would emit a
+ * second copy of preflight and utilities into the bundle. Instead this file
+ * holds only scoped custom properties, component classes and keyframes, and
+ * every rule is namespaced under `.rift` so it cannot reach the existing routes.
+ */
+
+.rift {
+  /* Ink & paper palette, lifted from the reference. */
+  --rift-ink: #050c11;
+  --rift-paper: #e8dfd4;
+  --rift-muted: #819096;
+  --rift-line: rgba(216, 220, 213, 0.22);
+  --rift-accent: #9cd9dc;
+
+  /*
+   * The reference ships Arial + Courier New + Georgia as system faces.
+   * Reusing the same stacks keeps type metrics 1:1 with zero font payload.
+   * The rules below are unlayered, so they beat Tailwind's layered preflight —
+   * which is exactly what a scoped theme wants.
+   */
+  --rift-display: Arial, Helvetica, sans-serif;
+  --rift-body: Arial, Helvetica, sans-serif;
+  --rift-mono: "Courier New", ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --rift-serif: Georgia, "Times New Roman", serif;
+
+  --rift-ease-arrive: cubic-bezier(0.15, 0.8, 0.15, 1);
+  --rift-ease-reveal: cubic-bezier(0.2, 0.65, 0.2, 1);
+
+  background: var(--rift-ink);
+  color: var(--rift-paper);
+  font-family: var(--rift-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.rift ::selection {
+  background: #a4ced1;
+  color: #071217;
+}
+
+.rift :focus-visible {
+  outline: 2px solid var(--rift-accent);
+  outline-offset: 6px;
+}
+
+/* Uppercase wide-tracked mono is the signature label treatment. */
+.rift-label {
+  font-family: var(--rift-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.625rem;
+  line-height: 1.6;
+  color: var(--rift-muted);
+}
+
+.rift-display {
+  font-family: var(--rift-display);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.rift-serif {
+  font-family: var(--rift-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Hairline that flanks a section eyebrow. */
+.rift-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+.rift-line::before {
+  content: "";
+  width: 13px;
+  height: 1px;
+  background: var(--rift-line);
+}
+.rift-line::after {
+  content: "";
+  width: 75px;
+  height: 1px;
+  background: var(--rift-line);
+}
+
+/* Soft cyan status dot used in section headers. */
+.rift-status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--rift-accent);
+  box-shadow: 0 0 10px var(--rift-accent);
+}
+
+/* Section shell: consistent gutters for every chapter. */
+.rift-chapter {
+  position: relative;
+  padding: 54px 6% 80px;
+  overflow: hidden;
+}
+
+/* Header rule + numbered eyebrow, repeated above every chapter. */
+.rift-section-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--rift-line);
+  padding-top: 20px;
+  font-family: var(--rift-mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8d999b;
+}
+
+/*
+ * Hero departure: while the sticky scene is pinned, progress is 0 and the copy
+ * sits at rest. Once the crossing is complete the copy blurs, lifts and fades.
+ * Both values are written to the hero element by `useScrollProgress`.
+ */
+.rift-hero-copy {
+  opacity: calc(1 - var(--departure));
+  translate: 0 calc(var(--progress) * -70px);
+  filter: blur(calc(var(--progress) * 6px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rift-hero-copy {
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
+}
+.rift-depart {
+  opacity: calc(1 - var(--departure));
+}
+
+/*
+ * The main section heading. Tailwind's `text-[clamp(...)]` utilities are
+ * emitted in a cascade layer, so an unlayered rule here wins — that keeps every
+ * chapter heading on one type scale even where a component passes a size.
+ */
+.rift-h2 {
+  font-family: var(--rift-display);
+  font-size: clamp(42px, 5.4vw, 90px);
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/*
+ * Bright ring material passes under the index rail, so each label gets a soft
+ * horizontal fade instead of a solid plate — legible without looking boxed in.
+ */
+.rift-index a {
+  background: linear-gradient(
+    90deg,
+    rgba(4, 10, 14, 0.78) 0%,
+    rgba(4, 10, 14, 0.55) 55%,
+    rgba(4, 10, 14, 0) 100%
+  );
+  padding-inline: 10px 18px;
+}
+.rift-index a:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(4, 10, 14, 0.9) 0%,
+    rgba(4, 10, 14, 0.72) 55%,
+    rgba(4, 10, 14, 0.08) 100%
+  );
+}
+
+/*
+ * Hero object: pointer parallax plus the scroll drift, on the outer element;
+ * the idle float lives on an inner element.
+ *
+ * They must stay on two elements. Tailwind v4 centres this with the `translate`
+ * property, and the float keyframes animate `translate` too — on one element
+ * they would cancel each other out and shove the ring off-screen.
+ */
+.rift-relic {
+  transform: translate3d(
+      calc(var(--pointer-x, 0px) * 0.35),
+      calc(var(--progress, 0) * -18vh + var(--pointer-y, 0px) * 0.35),
+      0
+    )
+    rotate(-14deg) scale(0.96);
+}
+
+.rift-float {
+  animation: rift-float 7s ease-in-out infinite alternate;
+}
+
+/*
+ * Far-field nebula. Sits behind the star plate and drifts on its own, which is
+ * what gives the sky depth: three layers moving at three different rates.
+ */
+.rift-nebula {
+  /*
+   * Mirrored by its wrapper so the dense part of the plate sits on the right,
+   * beside the ring, and the left stays clean for the headline.
+   */
+  background: url("/rift/textures/nebula-band.webp") center / cover no-repeat;
+  mix-blend-mode: screen;
+  opacity: 0.19;
+  transform: translate3d(
+    calc(var(--pointer-x, 0px) * 0.09),
+    calc(var(--progress, 0) * -3vh + var(--pointer-y, 0px) * 0.09),
+    0
+  );
+  animation: rift-nebula-drift 26s ease-in-out infinite alternate;
+}
+
+/* A second pass of the star plate, twinkling in and out of the base copy. */
+.rift-twinkle {
+  mix-blend-mode: screen;
+  animation: rift-twinkle 9s ease-in-out infinite;
+}
+
+/* Falling light. Decorative only — it never overlaps the copy column. */
+.rift-meteor {
+  height: 1px;
+  width: clamp(120px, 16vw, 230px);
+  rotate: 24deg;
+  transform-origin: right center;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(232, 223, 212, 0.28) 46%,
+    rgba(255, 253, 248, 0.92) 100%
+  );
+  box-shadow: 0 0 12px rgba(157, 217, 220, 0.5);
+  opacity: 0;
+  animation: rift-meteor 17s 3s ease-in infinite;
+}
+
+/* The corona along the limb, breathing rather than static. */
+.rift-corona {
+  animation: rift-corona-breathe 11s ease-in-out infinite;
+}
+
+/* Hero title arrival, bound to the two lines in RiftTitle. */
+.rift-wire-line {
+  animation: rift-signal-arrive 1.9s 0.05s var(--rift-ease-arrive) both;
+}
+.rift-solid-line {
+  transform-origin: left center;
+  animation: rift-resolve 2.1s 0.15s var(--rift-ease-arrive) both;
+}
+
+/* ------------------------------------------------------------------ *
+ * Keyframes
+ * ------------------------------------------------------------------ */
+
+@keyframes rift-signal-arrive {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+  }
+}
+
+@keyframes rift-title-arrive {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+    filter: blur(12px);
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes rift-trace {
+  from {
+    stroke-dashoffset: 2000;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes rift-solid {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rift-resolve {
+  from {
+    opacity: 0;
+    transform: translateX(-15px) scaleX(1.06);
+    filter: blur(8px);
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes rift-orbit {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes rift-scan {
+  0%,
+  100% {
+    top: 15%;
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 0.7;
+  }
+  50% {
+    top: 80%;
+  }
+}
+
+@keyframes rift-beacon {
+  50% {
+    scale: 1.04;
+    opacity: 0.45;
+  }
+}
+
+@keyframes rift-corona {
+  from {
+    opacity: 0.38;
+    filter: blur(3px);
+  }
+  to {
+    opacity: 0.82;
+    filter: blur(0);
+  }
+}
+
+@keyframes rift-float {
+  from {
+    translate: 0 -4px;
+    rotate: -0.4deg;
+  }
+  to {
+    translate: 0 6px;
+    rotate: 0.3deg;
+  }
+}
+
+/*
+ * Restrained on purpose: the headline is thin type over this layer, and the
+ * nebula sits behind it. Anything above ~0.25 starts eating the hairline weight
+ * of the wireframe line.
+ */
+@keyframes rift-nebula-drift {
+  from {
+    scale: 1.04;
+    opacity: 0.14;
+  }
+  to {
+    scale: 1.13;
+    opacity: 0.24;
+  }
+}
+
+@keyframes rift-twinkle {
+  0%,
+  100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.52;
+  }
+}
+
+@keyframes rift-meteor {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  3% {
+    opacity: 0.9;
+  }
+  11% {
+    opacity: 0;
+    translate: -46vw 42vh;
+  }
+  100% {
+    opacity: 0;
+    translate: -46vw 42vh;
+  }
+}
+
+@keyframes rift-corona-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    scale: 1;
+  }
+  50% {
+    opacity: 1;
+    scale: 1.035;
+  }
+}
+
+@keyframes rift-descent {
+  0%,
+  100% {
+    transform: scaleY(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scaleY(0.5);
+    opacity: 0.3;
+  }
+}
+
+@keyframes rift-dialog {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+  }
+}
+
+/*
+ * Scroll reveals are opt-in. Elements are visible by default, so content never
+ * disappears if JS is slow or disabled; `.rift-motion-ready` flips them to the
+ * hidden state only once the observer is attached.
+ */
+.rift-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.rift-motion-ready .rift-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 1s var(--rift-ease-reveal),
+    transform 1s var(--rift-ease-reveal);
+}
+
+.rift-motion-ready .rift-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rift *,
+  .rift *::before,
+  .rift *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rift-motion-ready .rift-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

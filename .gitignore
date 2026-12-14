@@ -49,3 +49,4 @@ package-lock.json
 
 # build log
 build.log
+.superpowers
