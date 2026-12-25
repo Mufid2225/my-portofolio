@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import ClientWrapper from "@/components/ClientWrapper";
 import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 import "./rift.css";
+import "./finity.css";
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
 
 const inter = Inter({
   variable: "--font-inter",
@@ -72,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${inter.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} dark h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full">

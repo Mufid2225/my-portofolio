@@ -49,4 +49,7 @@ package-lock.json
 
 # build log
 build.log
-.superpowers
+.superpowers/
+.playwright-mcp/
+finity-*.png
+check-finity-*.png

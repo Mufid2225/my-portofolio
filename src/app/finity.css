@@ -1,0 +1,543 @@
+/*
+ * Finity theme — a self-contained design system beside Classic and Rift.
+ *
+ * Like rift.css this is deliberately NOT a Tailwind entry; it only holds
+ * scoped custom properties, component classes and keyframes, and every rule
+ * is namespaced under `.finity` so it cannot leak into the other routes.
+ */
+
+.finity {
+  --finity-ink: #0d0d0d;
+  --finity-paper: #ffffff;
+  --finity-muted: #767676;
+  --finity-soft: #f3efe8;
+  --finity-line: rgba(13, 13, 13, 0.12);
+
+  /*
+   * Instrument Serif mirrors the reference's high-contrast display face.
+   * Inter is already loaded at the root; both resolve through next/font
+   * variables so no extra network request happens at runtime.
+   */
+  --finity-display: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --finity-body: var(--font-inter), Arial, sans-serif;
+
+  --finity-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  background: var(--finity-paper);
+  color: var(--finity-ink);
+  font-family: var(--finity-body);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.finity ::selection {
+  background: var(--finity-ink);
+  color: var(--finity-paper);
+}
+
+.finity :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.finity-dark {
+  background: #000;
+  color: var(--finity-paper);
+}
+
+/* Uppercase high-contrast serif is the signature display treatment. */
+.finity-display {
+  font-family: var(--finity-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.finity-label {
+  font-family: var(--finity-body);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--finity-muted);
+}
+
+.finity-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  background: var(--finity-ink);
+  color: var(--finity-paper);
+  padding: 0.9rem 1.4rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: transform 300ms var(--finity-ease), background-color 300ms var(--finity-ease);
+}
+
+.finity-pill:hover {
+  transform: translateY(-2px);
+}
+
+.finity-pill:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/*
+ * Reveals stay visible until JS marks the document motion-ready, so content
+ * is never hidden if the observer never runs.
+ */
+.finity-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+.finity-motion-ready .finity-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms var(--finity-ease),
+    transform 700ms var(--finity-ease);
+}
+
+.finity-motion-ready .finity-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* The opening holds like a scene, then plunges through a starfield vortex into a whiteout portal. */
+.finity-black-hole-journey {
+  height: 100svh;
+  background: #000;
+}
+
+.finity-black-hole-journey[data-motion="ready"] {
+  height: 320svh;
+}
+
+.finity-black-hole {
+  --finity-progress: 0;
+  --finity-intro-progress: 1;
+  --finity-exit: 0;
+  --finity-whiteout: 0;
+  background: #050505;
+  color: var(--finity-paper);
+  isolation: isolate;
+}
+
+.finity-black-hole-journey[data-motion="ready"] .finity-black-hole {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 0;
+}
+
+.finity-black-hole__canvas,
+.finity-black-hole__vignette,
+.finity-black-hole__grain,
+.finity-black-hole__whiteout {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.finity-black-hole__canvas {
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 1s var(--finity-ease);
+}
+
+.finity-black-hole-journey[data-motion="ready"] .finity-black-hole__canvas {
+  opacity: 1;
+}
+
+.finity-black-hole__vignette {
+  z-index: 2;
+  background:
+    linear-gradient(to top, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 24%, transparent 52%),
+    radial-gradient(ellipse at 68% 64%, rgba(255, 255, 255, 0.07) 0%, transparent 44%),
+    radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+.finity-black-hole__grain {
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.06;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.85) 0.5px, transparent 0.6px);
+  background-size: 3px 3px;
+}
+
+.finity-black-hole__sky {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: calc(1 - min(1, var(--finity-progress) * 4));
+}
+
+.finity-constellation polyline,
+.finity-constellation line {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 0.85;
+}
+
+.finity-constellation circle {
+  fill: rgba(255, 255, 255, 0.85);
+}
+
+.finity-constellation--a {
+  opacity: 0;
+  animation: finity-constellation-fade 12s ease-in-out infinite;
+}
+
+.finity-constellation--b {
+  opacity: 0;
+  animation: finity-constellation-fade 12s ease-in-out 6s infinite;
+}
+
+@keyframes finity-constellation-fade {
+  0%,
+  100% {
+    opacity: 0.05;
+  }
+  30%,
+  55% {
+    opacity: 0.24;
+  }
+  80% {
+    opacity: 0.05;
+  }
+}
+
+.finity-comet {
+  opacity: 0;
+}
+
+.finity-comet--a {
+  animation: finity-comet-a 8s linear 1.2s infinite;
+}
+
+.finity-comet--b {
+  animation: finity-comet-b 11s linear 5s infinite;
+}
+
+@keyframes finity-comet-a {
+  0% {
+    opacity: 0;
+    transform: translate(110px, 190px);
+  }
+  4% {
+    opacity: 0.9;
+  }
+  16% {
+    opacity: 0;
+    transform: translate(310px, 315px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(310px, 315px);
+  }
+}
+
+@keyframes finity-comet-b {
+  0% {
+    opacity: 0;
+    transform: translate(1220px, 120px);
+  }
+  4% {
+    opacity: 0.85;
+  }
+  14% {
+    opacity: 0;
+    transform: translate(990px, 265px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(990px, 265px);
+  }
+}
+
+.finity-nav-wrap {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  z-index: 50;
+  width: min(calc(100vw - 2rem), 460px);
+  display: flex;
+  justify-content: center;
+  transform: translateX(-50%);
+}
+
+.finity-black-hole__copy {
+  position: relative;
+  z-index: 4;
+  width: min(1120px, 100%);
+  margin-inline: auto;
+  padding-bottom: 12svh;
+  text-align: center;
+  mix-blend-mode: exclusion;
+}
+
+.finity-black-hole__headline {
+  color: #e6e6e6;
+  font-size: clamp(44px, 8.2vw, 128px);
+  line-height: 0.94;
+  letter-spacing: 0.01em;
+}
+
+.finity-black-hole__whiteout {
+  z-index: 5;
+  background: #ffffff;
+  opacity: var(--finity-whiteout);
+  will-change: opacity;
+}
+
+.finity-black-hole-journey[data-motion="ready"] .finity-black-hole__copy {
+  opacity: calc(var(--finity-intro-progress) * (1 - var(--finity-exit)));
+  transform: translateY(calc(var(--finity-exit) * -18px)) scale(calc(1 + var(--finity-exit) * 0.08));
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finity-black-hole-journey,
+  .finity-black-hole-journey[data-motion="ready"] {
+    height: auto;
+  }
+
+  .finity-black-hole-journey[data-motion="ready"] .finity-black-hole {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .finity-black-hole__copy,
+  .finity-black-hole__canvas {
+    will-change: auto;
+    transform: none;
+    filter: none;
+    opacity: 1;
+  }
+
+  .finity-black-hole__whiteout {
+    display: none;
+  }
+}
+
+/* Marquee for post-portal tech stack strip */
+@keyframes finity-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes finity-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.finity-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.finity-marquee__track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: finity-marquee-left 28s linear infinite;
+}
+
+.finity-marquee__track--reverse {
+  animation-name: finity-marquee-right;
+  animation-duration: 32s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finity-marquee__track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+}
+
+.finity-statement__title {
+  font-size: clamp(36px, 6.4vw, 96px);
+  line-height: 0.96;
+}
+
+.finity-selected__stage {
+  --works-bg: #ffffff;
+  --works-ink: #0d0d0d;
+  --works-cta-bg: #0d0d0d;
+  --works-cta-ink: #ffffff;
+  position: relative;
+  background: var(--works-bg);
+  color: var(--works-ink);
+  padding-block: 5rem;
+}
+
+.finity-selected__sticky {
+  position: relative;
+}
+
+.finity-selected__title {
+  font-size: clamp(52px, 14vw, 220px);
+  line-height: 0.86;
+  text-align: center;
+  color: var(--works-ink);
+  pointer-events: none;
+}
+
+.finity-selected__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  padding: 2.5rem 1.5rem 0;
+}
+
+.finity-selected__card {
+  position: relative;
+  display: block;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+}
+
+.finity-selected__cta {
+  position: relative;
+  z-index: 20;
+  margin-top: 3rem;
+  display: flex;
+  justify-content: center;
+}
+
+.finity-selected__pill {
+  background: var(--works-cta-bg);
+  color: var(--works-cta-ink);
+}
+
+@media (min-width: 768px) {
+  .finity-selected__stage {
+    height: 280svh;
+    padding-block: 0;
+  }
+
+  .finity-selected__sticky {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100dvh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .finity-selected__title {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-content: center;
+    padding-bottom: 10svh;
+  }
+
+  .finity-selected__cards {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .finity-selected__card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(175px, 16vw, 240px);
+    margin-top: -135px;
+    margin-left: -115px;
+    will-change: transform, opacity, filter;
+  }
+
+  .finity-selected__cta {
+    position: absolute;
+    bottom: 11svh;
+    z-index: 3;
+    margin-top: 0;
+  }
+}
+
+/* Static starfield: pure gradients, no assets, no WebGL. */
+.finity-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 12% 24%, rgba(255, 255, 255, 0.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 68% 12%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 42% 61%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 47%, rgba(255, 255, 255, 0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 24% 82%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 55% 88%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 76% 72%, rgba(255, 255, 255, 0.35) 50%, transparent 51%);
+}
+
+/* Fine grain from a tiny repeating dot pattern. */
+.finity-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.9) 0.5px, transparent 0.6px);
+  background-size: 3px 3px;
+}
+
+@keyframes finity-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.finity-drift {
+  animation: finity-drift 7s var(--finity-ease) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finity-reveal,
+  .finity-motion-ready .finity-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .finity-drift {
+    animation: none !important;
+  }
+}
