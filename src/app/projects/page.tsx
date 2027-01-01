@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ProjectsClient from "./ProjectsClient";
+import { Archive as ProjectsClient } from "@/components/studio/Pages";
 
 export const metadata: Metadata = {
   title: "Projects",

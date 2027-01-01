@@ -35,17 +35,16 @@
     "title": "About",
     "highlight": "Me",
     "quote": "“Explore, learn, and evolve.”",
-    "p1": "Hello! I am a Frontend Developer who loves experimenting with various things and has a strong passion for technology, especially in Artificial Intelligence (AI) and web development. I am always excited to learn new things and expand my skills in the tech world.",
-    "p2": "I build and experiment with diverse web applications using modern technologies such as Next.js, React, TypeScript, and Tailwind CSS.",
+    "p1": "I am a frontend developer interested in web development and AI.",
+    "p2": "I build applications and learn through hands-on projects.",
     "p3": "I am consistently eager to explore emerging technologies and apply them in hands-on projects to deepen my experience and knowledge.",
     "downloadCv": "Download CV",
-    "requestCv": "Request CV via Email",
     "experience": [
       {
-        "period": "Jul — Aug 2026",
+        "period": "July through December 2026",
         "company": "JV. Partner Indonesia",
         "role": "Software Engineering Intern (Contributor)",
-        "summary": "Contributed to rembox (Supporta), a multi-workspace desktop messaging application built with Electron, React, TypeScript, and SQLite. Resolved 20+ documented bugs, implemented recursive Tiles Workspace Layout, Chrome Extension (MV3) support, BrowserView lifecycle hardening, and unit + Playwright E2E QA."
+        "summary": "Contributed to the development of the Supporta desktop app with the engineering team."
       }
     ],
     "location": "Malang, East Java, Indonesia",

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projects } from "@/lib/data";
-import ProjectDetailClient from "./ProjectDetailClient";
+import { CaseStudy as ProjectDetailClient } from "@/components/studio/Pages";
 
 interface PageProps {
   params: Promise<{ id: string }>;

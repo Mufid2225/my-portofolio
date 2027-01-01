@@ -68,7 +68,7 @@ interface CertPreview {
 
 export default function AboutClient() {
   const [certPreview, setCertPreview] = useState<CertPreview | null>(null);
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   useEffect(() => {
     if (!certPreview) return;
@@ -295,13 +295,18 @@ export default function AboutClient() {
                   <span>{t.about.downloadCv}</span>
                 </a>
               ) : (
-                <a
-                  href={`mailto:${socialLinks.email}?subject=Request%20CV%20-%20Muhammad%20Mufid`}
-                  className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white px-4 py-2.5 font-mono text-xs font-semibold text-black transition-all hover:bg-zinc-200 hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] cursor-pointer select-none"
+                <span
+                  aria-disabled="true"
+                  title={
+                    language === "en"
+                      ? "CV is being prepared"
+                      : "CV sedang disiapkan"
+                  }
+                  className="mt-5 flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/50 px-4 py-2.5 font-mono text-xs font-semibold text-black/50 select-none"
                 >
-                  <Mail className="h-3.5 w-3.5" />
-                  <span>{t.about.requestCv}</span>
-                </a>
+                  <Download className="h-3.5 w-3.5" />
+                  <span>{t.about.downloadCv}</span>
+                </span>
               )}
             </div>
           </motion.div>

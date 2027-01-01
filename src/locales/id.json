@@ -35,17 +35,16 @@
     "title": "About",
     "highlight": "Me",
     "quote": "“Mencoba, belajar, dan berkembang.”",
-    "p1": "Halo! Saya seorang Frontend Developer yang suka dalam mencoba berbagai macam hal dan saya memiliki ketertarikan tinggi pada teknologi, terutama pada Artificial Intelligence (AI) dan pengembangan web. Saya selalu bersemangat untuk belajar hal baru dan mengembangkan keterampilan saya dalam dunia teknologi.",
-    "p2": "Saya mencoba mengembangkan bermacam - macam aplikasi web menggunakan teknologi terkini seperti Next.js, React, TypeScript, dan Tailwind CSS.",
+    "p1": "Saya frontend developer yang tertarik pada pengembangan web dan AI.",
+    "p2": "Saya membangun aplikasi dan belajar melalui proyek.",
     "p3": "Saya selalu tertarik untuk mempelajari teknologi baru dan menerapkannya dalam project untuk menambah pengalaman serta wawasan.",
-    "downloadCv": "Download CV",
-    "requestCv": "Minta CV via Email",
+    "downloadCv": "Unduh CV",
     "experience": [
       {
-        "period": "Jul — Agu 2026",
+        "period": "Juli sampai Desember 2026",
         "company": "JV. Partner Indonesia",
         "role": "Software Engineering Intern (Contributor)",
-        "summary": "Berkontribusi pada pengembangan rembox (Supporta), aplikasi desktop multi-workspace messaging berbasis Electron + React + TypeScript + SQLite. Menangani 20+ perbaikan bug kritis, membangun fitur Tiles Workspace Layout, dukungan Chrome Extension (MV3), hardening lifecycle BrowserView, serta pengujian QA dengan unit test dan Playwright E2E."
+        "summary": "Berkontribusi pada pengembangan aplikasi desktop Supporta bersama tim engineering."
       }
     ],
     "location": "Malang, Jawa Timur, Indonesia",

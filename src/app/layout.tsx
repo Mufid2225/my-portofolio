@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import Studio from "@/components/studio/Studio";
 import ClientWrapper from "@/components/ClientWrapper";
 import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
@@ -73,14 +72,12 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${inter.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
+      className={`${inter.variable} ${jetbrainsMono.variable} dark h-full antialiased has-[dialog[open]]:overflow-hidden`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
         <ClientWrapper>
-          <Navbar />
-          <main className="flex-1 pt-16">{children}</main>
-          <Footer />
+          <Studio>{children}</Studio>
         </ClientWrapper>
       </body>
     </html>

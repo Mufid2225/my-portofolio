@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import AboutClient from "./AboutClient";
+import { Biography as AboutClient } from "@/components/studio/Pages";
 
 export const metadata: Metadata = {
   title: "About",
